@@ -1,0 +1,16 @@
+# Git Ignore
+
+# Temporary tooling (not part of company workspace)
+temp-agents/
+temp-tools/
+
+# Environment files
+.env
+.env.*
+
+# OS cache files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE cache (temporary)
+.vscode/
