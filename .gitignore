@@ -17,3 +17,6 @@ Thumbs.db
 .cas/
 # Worktree-specific files (generated per worktree)
 .env.worktree
+
+temp-agents/
+temp-tools/
