@@ -23,38 +23,38 @@ cd <repo-name>
 
 ## Optional: Install `cas` (MCP Server)
 
-`cas` is intentionally **not bundled** (no pre-built Windows binary exists). It is disabled in `.mcp.json` so Claude starts cleanly without MCP errors.
+`cas` is installed in WSL at `/home/hp/.local/bin/cas` (no Windows binary exists). The project must be initialized before use.
 
-To enable it:
+### Prerequisites
+- WSL with `cas` available at `/home/hp/.local/bin/cas`.
 
-**macOS / Linux:**
+### Initialize in the project directory
 ```bash
-# Option A: pre-built binary (v1.0)
-curl -L https://github.com/codingagentsystem/cas/releases/download/v1.0/cas-x86_64-unknown-linux-gnu.tar.gz | tar xz -C ~/.local/bin
-# (macOS: use cas-aarch64-apple-darwin.tar.gz)
-
-# Option B: build from source
-cargo install cas
+wsl bash -c 'cd /mnt/c/projects/RoZenX && /home/hp/.local/bin/cas init'
 ```
+This creates `.cas/config.toml` (with `[sync] enabled = true`).
 
-**Windows:**
-```bash
-cargo install cas   # requires the Rust toolchain
-```
-
-Then re-enable in `.mcp.json`:
+### `.mcp.json` registration
+`.mcp.json` uses the WSL launcher:
 ```json
 {
   "mcpServers": {
     "cas": {
-      "command": "cas",
-      "args": ["serve"]
+      "command": "wsl",
+      "args": ["/home/hp/.local/bin/cas", "serve"]
     }
   }
 }
 ```
 
-Verify with: `cas doctor`
+### WSL hook command caveat
+Hooks in `.claude/settings.json` invoke `cas` via `wsl /home/hp/.local/bin/cas ...` because `cas` exists only in WSL. Bare `cas` commands will fail on Windows.
+
+### Verify
+```bash
+wsl test -f /mnt/c/projects/RoZenX/.cas/config.toml
+wsl bash -c 'cd /mnt/c/projects/RoZenX && timeout 5 /home/hp/.local/bin/cas serve'
+```
 
 ## Governance
 

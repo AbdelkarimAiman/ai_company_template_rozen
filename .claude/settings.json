@@ -4,10 +4,7 @@
   },
   "permissions": {
     "allow": [
-      "Bash(cas :*)",
-      "Bash(cas task:*)",
-      "Bash(cas search:*)",
-      "Bash(cas add:*)"
+      "Bash(wsl /home/hp/.local/bin/cas:*)"
     ]
   }
 }

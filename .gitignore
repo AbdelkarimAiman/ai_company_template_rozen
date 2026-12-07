@@ -14,3 +14,6 @@ Thumbs.db
 
 # Editor / IDE cache (temporary)
 .vscode/
+.cas/
+# Worktree-specific files (generated per worktree)
+.env.worktree
