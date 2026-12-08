@@ -1,6 +1,6 @@
-# Company Setup Guide
+﻿# Company Setup Guide
 
-This workspace contains a complete multi-agent company structure: 51 agents across 10 departments, department task boards, governance documents, and optional orchestration tooling.
+This workspace contains a complete multi-agent company structure: 51 department agents across 10 departments (plus 5 auxiliary RLM chunk-analysis specialists), department task boards, governance documents, and optional orchestration tooling.
 
 ## Prerequisites
 
@@ -16,11 +16,11 @@ cd <repo-name>
 
 ## Verify Agents & Orchestration
 
-- **Agents:** Run `/agents` in Claude Code to confirm all 51 agents load under their department prefixes (`plan-`, `res-`, `eng-`, `design-`, `mkt-`, `orch-`, `rebel-`, `elite-`, `sec-`, `qa-`).
-- **Team orchestration:** The `claude-team-orchestration` skill lives in `.claude/skills/claude-team-orchestration/`. Confirm the `swarm:` skills appear via `/help`:
-  - `swarm:orchestrating`, `swarm:team-management`, `swarm:task-system`, `swarm:messaging`, `swarm:agent-types`, `swarm:orchestration-patterns`, `swarm:spawn-backends`, `swarm:error-handling`, `swarm:rlm-pattern`, `swarm:jsonl-log-analyzer`
+- **Agents:** Run `/agents` in Claude Code to confirm all 51 department agents (`plan-`, `res-`, `eng-`, `design-`, `mkt-`, `orch-`, `rebel-`, `elite-`, `sec-`, `qa-`) and 5 auxiliary RLM agents (`rlm-`) load cleanly.
+- **Team orchestration:** The 10 `` skills live directly in `.claude/skills/`. Confirm they appear via `/help`:
+  - `orchestrating`, `team-management`, `task-system`, `messaging`, `agent-types`, `orchestration-patterns`, `spawn-backends`, `error-handling`, `rlm-pattern`, `jsonl-log-analyzer`
 - **Agent Teams:** `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` is already set in `.claude/settings.json`.
-- **Windows note:** `swarm:` runs in `in-process` mode on Windows terminals (tmux/iTerm2 split panes unsupported). `cas` is active via WSL (`wsl /home/hp/.local/bin/cas serve`).
+- **Windows note:** `` runs in `in-process` mode on Windows terminals (tmux/iTerm2 split panes unsupported). `cas` is active via WSL (`wsl /home/hp/.local/bin/cas serve`).
 
 ## Optional: Install `cas` (MCP Server)
 
@@ -60,7 +60,7 @@ wsl bash -c 'cd <repo-path> && timeout 5 /home/hp/.local/bin/cas serve'
 ## Governance
 
 - `TASKS_MASTER.md` — company roadmap, milestones, blockers, department board links
-- `ORG_CHART.md` — all 10 departments, 51 agent names
+- `ORG_CHART.md` — all 10 departments (51 core agents) + 5 auxiliary RLM specialists
 - `CLAUDE.md` — operating constitution, 4-phase workflow, task management architecture
 - `LOG.md` — session handoff log
 

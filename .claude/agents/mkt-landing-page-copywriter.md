@@ -73,8 +73,6 @@ Social proof placement:
 - Video testimonial framing
 - Third-party validation callouts
 
-Microcopy:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

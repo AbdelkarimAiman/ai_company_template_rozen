@@ -73,8 +73,6 @@ Disaster recovery:
 - Runbook creation
 - Business continuity
 
-Migration strategies:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

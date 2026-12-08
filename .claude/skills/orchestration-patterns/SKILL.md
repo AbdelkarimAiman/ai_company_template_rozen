@@ -1,4 +1,4 @@
----
+﻿---
 name: orchestration-patterns
 description: Apply proven orchestration patterns for agent teams including parallel specialists, pipelines, swarms, research+implementation, plan approval, and multi-file refactoring. Use when choosing a team structure, designing workflows, or implementing specific coordination patterns.
 ---
@@ -304,8 +304,8 @@ TaskCreate({ subject: "Analyze chunk 1/8", description: "File: path\nStart: 1\nE
 // ... more TaskCreate calls
 
 // Spawn 1 analyst TEAMMATE per partition (fresh context each, staged in batches of ~15)
-Task({ team_name: "rlm-analysis", name: "analyst-1", subagent_type: "swarm:rlm-chunk-analyzer", prompt: "Analyze chunk 1...", run_in_background: true })
-Task({ team_name: "rlm-analysis", name: "analyst-2", subagent_type: "swarm:rlm-chunk-analyzer", prompt: "Analyze chunk 2...", run_in_background: true })
+Task({ team_name: "rlm-analysis", name: "analyst-1", subagent_type: "rlm-chunk-analyzer", prompt: "Analyze chunk 1...", run_in_background: true })
+Task({ team_name: "rlm-analysis", name: "analyst-2", subagent_type: "rlm-chunk-analyzer", prompt: "Analyze chunk 2...", run_in_background: true })
 // ... 1 analyst per partition
 
 // Collect inbox messages, synthesize, shutdown, cleanup
@@ -314,8 +314,8 @@ Task({ team_name: "rlm-analysis", name: "analyst-2", subagent_type: "swarm:rlm-c
 **CRITICAL:** Analysts must be teammates, not plain subagents. Plain subagents dump full output into the leader's context (8 x 4K = 32K chars), causing context exhaustion. Teammates communicate via inbox messages.
 
 **Agent recommendations:**
-- Analysts: Content-type-specific (`swarm:rlm-code-analyzer`, `swarm:rlm-data-analyzer`, `swarm:rlm-json-analyzer`, or `swarm:rlm-chunk-analyzer`)
-- Synthesizer: `swarm:rlm-synthesizer` (Sonnet)
+- Analysts: Content-type-specific (`rlm-code-analyzer`, `rlm-data-analyzer`, `rlm-json-analyzer`, or `rlm-chunk-analyzer`)
+- Synthesizer: `rlm-synthesizer` (Sonnet)
 
 **See also:** [RLM Pattern](../rlm-pattern/SKILL.md) for content-type detection, partitioning strategies, and full team lifecycle.
 

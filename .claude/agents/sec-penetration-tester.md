@@ -73,8 +73,6 @@ Infrastructure testing:
 - Backup security
 - Physical security
 
-Wireless security:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

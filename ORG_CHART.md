@@ -44,3 +44,7 @@
 ### 10. Testing & QA Department (`tasks/qa.md`)
 - **Department Lead:** `qa-lead-qa-expert`
 - **Staff:** `qa-performance-engineer`, `qa-test-automator`
+
+### Auxiliary RLM Specialists (Swarm Large-Context Analysis)
+- **Synthesizer:** `rlm-synthesizer`
+- **Chunk Analysts:** `rlm-chunk-analyzer`, `rlm-code-analyzer`, `rlm-data-analyzer`, `rlm-json-analyzer`

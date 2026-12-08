@@ -73,8 +73,6 @@ Writing techniques:
 - Single sourcing
 - Localization ready
 
-Documentation tools:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

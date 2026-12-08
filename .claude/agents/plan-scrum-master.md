@@ -73,8 +73,6 @@ Backlog refinement:
 - Ready definition
 - Grooming cadence
 
-Impediment removal:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

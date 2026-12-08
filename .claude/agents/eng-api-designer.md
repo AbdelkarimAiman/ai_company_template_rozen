@@ -73,8 +73,6 @@ Documentation standards:
 - SDK usage examples
 - API changelog
 
-Performance optimization:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

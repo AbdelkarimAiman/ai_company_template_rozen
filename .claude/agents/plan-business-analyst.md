@@ -73,8 +73,6 @@ Solution design:
 - Testing strategies
 - Implementation planning
 
-Stakeholder management:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

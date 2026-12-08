@@ -73,8 +73,6 @@ Cognitive accessibility:
 - Time limit controls
 - Content structure
 
-ARIA implementation:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

@@ -1,4 +1,4 @@
----
+﻿---
 name: rlm-pattern
 description: Process files exceeding context limits using the RLM (Recursive Language Model) pattern with agent teams. Use when you need to process large files, analyze documents exceeding context, apply RLM chunking, chunk and analyze large content, or handle long context documents.
 user-invocable: true
@@ -123,13 +123,13 @@ Read the first 50 lines and apply heuristics (first match wins):
 
 | Content Type | Partition By | Chunk Size | Analyst Agent |
 |-------------|-------------|------------|---------------|
-| Source code | Function/class boundaries | 150-300 lines | `swarm:rlm-code-analyzer` |
-| CSV/TSV | Row count | ~2000 rows (narrow) / ~500-1500 rows (wide) | `swarm:rlm-data-analyzer` |
-| JSON | Top-level array elements | 200-500 elements | `swarm:rlm-json-analyzer` |
-| JSONL | Line count | 500-1000 lines | `swarm:rlm-json-analyzer` |
-| Log files | Line ranges + overlap | 200-5000 lines, 20-50 overlap | `swarm:rlm-chunk-analyzer` |
-| Prose/docs | Section headings or line ranges | 250 lines, 25 overlap | `swarm:rlm-chunk-analyzer` |
-| Config/markup/unknown | Line ranges + overlap | 200 lines, 20 overlap | `swarm:rlm-chunk-analyzer` |
+| Source code | Function/class boundaries | 150-300 lines | `rlm-code-analyzer` |
+| CSV/TSV | Row count | ~2000 rows (narrow) / ~500-1500 rows (wide) | `rlm-data-analyzer` |
+| JSON | Top-level array elements | 200-500 elements | `rlm-json-analyzer` |
+| JSONL | Line count | 500-1000 lines | `rlm-json-analyzer` |
+| Log files | Line ranges + overlap | 200-5000 lines, 20-50 overlap | `rlm-chunk-analyzer` |
+| Prose/docs | Section headings or line ranges | 250 lines, 25 overlap | `rlm-chunk-analyzer` |
+| Config/markup/unknown | Line ranges + overlap | 200 lines, 20 overlap | `rlm-chunk-analyzer` |
 
 **Choose chunk sizes from the targets above and let partition count scale with data size.** Fewer partitions under-utilizes parallelism and degrades analysis quality. Be aggressive with partitioning — more smaller chunks produce better findings than fewer large ones. There is no practical ceiling on partition count when using findings-in-task-descriptions mode and staged spawning.
 
@@ -229,12 +229,12 @@ The Team Lead selects the analyst agent based on detected content type and the u
 
 | Content Type | Analyst Agent | Why |
 |-------------|---------------|-----|
-| `source_code` | `swarm:rlm-code-analyzer` | Understands function/class boundaries, reports with scope context, supports analysis focus |
-| `structured_data` | `swarm:rlm-data-analyzer` | Column-aware, reports distributions and statistics, aggregatable across chunks |
-| `json` / `jsonl` | `swarm:rlm-json-analyzer` | Schema-aware, reports field distributions and structural patterns |
-| `log` | `swarm:rlm-chunk-analyzer` | General-purpose, good at error/pattern detection in sequential text |
-| `prose` | `swarm:rlm-chunk-analyzer` | General-purpose, handles unstructured text |
-| `config` / `markup` / `unknown` | `swarm:rlm-chunk-analyzer` | Fallback general-purpose analyzer |
+| `source_code` | `rlm-code-analyzer` | Understands function/class boundaries, reports with scope context, supports analysis focus |
+| `structured_data` | `rlm-data-analyzer` | Column-aware, reports distributions and statistics, aggregatable across chunks |
+| `json` / `jsonl` | `rlm-json-analyzer` | Schema-aware, reports field distributions and structural patterns |
+| `log` | `rlm-chunk-analyzer` | General-purpose, good at error/pattern detection in sequential text |
+| `prose` | `rlm-chunk-analyzer` | General-purpose, handles unstructured text |
+| `config` / `markup` / `unknown` | `rlm-chunk-analyzer` | Fallback general-purpose analyzer |
 
 ### Analysis Focus (source code only)
 
@@ -259,11 +259,11 @@ Analysis focus: security
 | Role | Count | Agent Type | Purpose |
 |------|-------|-----------|---------|
 | Team Lead | 1 | You (the orchestrating agent) | Detect type, partition, spawn analysts, synthesize |
-| Code Analyst | scales to partitions | `swarm:rlm-code-analyzer` | Source code chunks |
-| Data Analyst | scales to partitions | `swarm:rlm-data-analyzer` | CSV/TSV data chunks |
-| JSON Analyst | scales to partitions | `swarm:rlm-json-analyzer` | JSON/JSONL chunks |
-| General Analyst | scales to partitions | `swarm:rlm-chunk-analyzer` | Logs, prose, config, markup, other |
-| Synthesizer | 0-1 | `swarm:rlm-synthesizer` | Combine all analyst reports into final output (optional — team lead can do this directly if findings are compact) |
+| Code Analyst | scales to partitions | `rlm-code-analyzer` | Source code chunks |
+| Data Analyst | scales to partitions | `rlm-data-analyzer` | CSV/TSV data chunks |
+| JSON Analyst | scales to partitions | `rlm-json-analyzer` | JSON/JSONL chunks |
+| General Analyst | scales to partitions | `rlm-chunk-analyzer` | Logs, prose, config, markup, other |
+| Synthesizer | 0-1 | `rlm-synthesizer` | Combine all analyst reports into final output (optional — team lead can do this directly if findings are compact) |
 
 **Single-file mode:** Only one analyst type is used per session — determined by the detected content type.
 
@@ -311,7 +311,7 @@ for (let stage = 0; stage < Math.ceil(partitionCount / stageSize); stage++) {
     Task({
       team_name: "rlm-analysis",
       name: `analyst-${i}`,
-      subagent_type: "swarm:rlm-chunk-analyzer",
+      subagent_type: "rlm-chunk-analyzer",
       prompt: `You are analyst-${i}. You have exactly one task: analyze chunk ${i} of ${partitionCount}.
 Query: What errors occurred and are there any patterns?
 File: /var/log/app/server.log
@@ -337,7 +337,7 @@ Either synthesize directly or spawn a synthesizer teammate:
 Task({
   team_name: "rlm-analysis",
   name: "synthesizer",
-  subagent_type: "swarm:rlm-synthesizer",
+  subagent_type: "rlm-synthesizer",
   prompt: `Original query: What errors occurred?\n\nFindings:\n${collectedFindings}\n\nSend the consolidated report to team-lead via SendMessage.`,
   run_in_background: true
 })
@@ -477,10 +477,10 @@ Multiple small files of the same content type are batched into ≤ 1500-line gro
 Unlike single-file RLM, a multi-file session spawns different analyst types simultaneously. The Team Lead determines the analyst mix from the file manifest:
 
 ```
-source_code tasks → swarm:rlm-code-analyzer
-structured_data tasks → swarm:rlm-data-analyzer
-json/jsonl tasks → swarm:rlm-json-analyzer
-log/prose/config tasks → swarm:rlm-chunk-analyzer
+source_code tasks → rlm-code-analyzer
+structured_data tasks → rlm-data-analyzer
+json/jsonl tasks → rlm-json-analyzer
+log/prose/config tasks → rlm-chunk-analyzer
 ```
 
 1 analyst per task, fresh context each — every analyst processes exactly one chunk. Distribute proportionally across content types (at least 1 analyst per type that has tasks). For large workloads (50+ tasks), use staged spawning (batches of ~15 analysts) with findings-in-task-descriptions mode.
@@ -492,7 +492,7 @@ Synthesis runs in two phases using task dependencies:
 1. **Phase 1 (parallel)**: One synthesis task per content type. Synthesizer reads analyst findings from task descriptions via `TaskGet`, produces type-level summary.
 2. **Phase 2 (sequential)**: One cross-type synthesis task, blocked until all Phase 1 tasks complete. Reads Phase 1 summaries via `TaskGet`, produces final report with Per-File Findings, Cross-File Analysis, and Recommendations.
 
-Both phases use the existing `swarm:rlm-synthesizer` with different prompts. No new agents needed.
+Both phases use the existing `rlm-synthesizer` with different prompts. No new agents needed.
 
 ### Multi-File Context Management
 
@@ -544,11 +544,11 @@ Both phases use the existing `swarm:rlm-synthesizer` with different prompts. No 
 
 | Role | subagent_type | Model | Tools |
 |------|--------------|-------|-------|
-| Code analyzer | `swarm:rlm-code-analyzer` | Haiku | Read, Grep, Glob, SendMessage, TaskList, TaskGet, TaskUpdate |
-| Data analyzer | `swarm:rlm-data-analyzer` | Haiku | Read, Grep, Glob, SendMessage, TaskList, TaskGet, TaskUpdate |
-| JSON analyzer | `swarm:rlm-json-analyzer` | Haiku | Read, Grep, Glob, SendMessage, TaskList, TaskGet, TaskUpdate |
-| General chunk analyzer | `swarm:rlm-chunk-analyzer` | Haiku | Read, Grep, Glob, SendMessage, TaskList, TaskGet, TaskUpdate |
-| Synthesizer | `swarm:rlm-synthesizer` | Sonnet | Read, SendMessage, TaskGet, TaskUpdate |
+| Code analyzer | `rlm-code-analyzer` | Haiku | Read, Grep, Glob, SendMessage, TaskList, TaskGet, TaskUpdate |
+| Data analyzer | `rlm-data-analyzer` | Haiku | Read, Grep, Glob, SendMessage, TaskList, TaskGet, TaskUpdate |
+| JSON analyzer | `rlm-json-analyzer` | Haiku | Read, Grep, Glob, SendMessage, TaskList, TaskGet, TaskUpdate |
+| General chunk analyzer | `rlm-chunk-analyzer` | Haiku | Read, Grep, Glob, SendMessage, TaskList, TaskGet, TaskUpdate |
+| Synthesizer | `rlm-synthesizer` | Sonnet | Read, SendMessage, TaskGet, TaskUpdate |
 
 All are custom agents defined by this plugin. Fallback: use `general-purpose` with `model: "haiku"` or `model: "sonnet"`.
 
@@ -558,11 +558,11 @@ All are custom agents defined by this plugin. Fallback: use `general-purpose` wi
 
 ## Comparison with rlm-rs Plugin
 
-| Feature | swarm:rlm-pattern | rlm-rs plugin |
+| Feature | rlm-pattern | rlm-rs plugin |
 |---------|-------------------|---------------|
 | Dependencies | None (Claude Code native) | Requires rlm-rs binary |
 | Content-aware chunking | Yes (5 content types) | No (line-range only) |
 | Chunking | File splits or Read offset/limit | rlm-rs buffer system |
 | Sub-LLM execution | Content-type-specific analyzers (Haiku) | `rlm-rs:rlm-subcall` (Haiku) |
-| Synthesis | `swarm:rlm-synthesizer` (Sonnet) | `rlm-rs:rlm-synthesizer` (Sonnet) |
+| Synthesis | `rlm-synthesizer` (Sonnet) | `rlm-rs:rlm-synthesizer` (Sonnet) |
 | Best for | Quick setup, no install | Heavy/repeated RLM workflows |

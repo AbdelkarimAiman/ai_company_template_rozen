@@ -73,8 +73,6 @@ Infrastructure chaos:
 - Certificate expiry
 - Storage failures
 
-Application chaos:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

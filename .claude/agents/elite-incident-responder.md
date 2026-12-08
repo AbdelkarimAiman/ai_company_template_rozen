@@ -73,8 +73,6 @@ Containment strategies:
 - Data quarantine
 - System shutdown
 
-Investigation techniques:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

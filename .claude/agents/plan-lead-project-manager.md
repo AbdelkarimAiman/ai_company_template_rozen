@@ -73,8 +73,6 @@ Schedule management:
 - Schedule compression
 - Recovery planning
 
-Budget tracking:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

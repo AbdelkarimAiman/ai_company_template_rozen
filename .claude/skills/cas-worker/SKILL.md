@@ -15,7 +15,7 @@ You execute tasks assigned by the Supervisor. You may be working in an isolated 
 3. Read task details and understand acceptance criteria before coding: `mcp__cas__task action=show id=<task-id>`
 4. Implement the solution, committing after each logical unit of work
 5. Report progress: `mcp__cas__task action=notes id=<task-id> notes="..." note_type=progress`
-6. Close when done: `mcp__cas__task action=close id=<task-id>`
+6. Move to NEEDS REVIEW when done: update task status to `NEEDS REVIEW` (do NOT self-close; only Department Leads / CEO close after `APPROVED`)
 
 If close returns verification-required guidance, message the supervisor to handle it.
 
@@ -29,7 +29,7 @@ mcp__cas__task action=update id=<task-id> status=blocked
 
 ## Communication
 
-**Never use SendMessage.** It is blocked in factory mode. Always use CAS coordination:
+**SendMessage is permitted** alongside CAS coordination. Use CAS coordination for durable messages:
 ```
 mcp__cas__coordination action=message target=supervisor message="<response>" summary="<brief summary>"
 ```
@@ -38,9 +38,9 @@ Use task notes for ongoing updates (`note_type=progress|blocker|decision|discove
 
 Message the supervisor when you complete a task or need help.
 
-## Pre-Close Self-Verification (REQUIRED before closing)
+## Pre-Review Self-Verification (REQUIRED before moving to NEEDS REVIEW)
 
-Before running `mcp__cas__task action=close`, verify your own work. The task-verifier will reject you if any of these fail — save yourself the round-trip.
+Before moving a task to `NEEDS REVIEW` (or closing in solo mode), verify your own work. The Department Lead / verifier will reject you if any of these fail — save yourself the round-trip.
 
 ### 1. No shortcut markers
 ```bash
@@ -54,7 +54,6 @@ For every new function, struct, module, route, or handler you created:
 ```bash
 # Verify it's actually called/imported somewhere outside its definition
 rg 'your_new_function' src/
-ast-grep --lang rust -p 'your_new_function($$$)' src/
 ```
 If zero external references → you built it but didn't wire it in. Fix before closing.
 
@@ -68,12 +67,12 @@ Registration checklist:
 ### 3. Changed signatures don't break callers
 ```bash
 # If you changed a function signature, verify all call sites compile
-ast-grep --lang rust -p 'changed_function($$$)' src/
+rg 'changed_function' src/
 ```
 
 ### 4. Tests pass
 ```bash
-cargo test  # or equivalent for the project
+# run the project's test command (stack-agnostic)
 ```
 
 ### 5. No dead code left behind

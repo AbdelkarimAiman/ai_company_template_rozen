@@ -1,6 +1,6 @@
-# RoZen AI Company Template
+﻿# RoZen AI Company Template
 
-An autonomous, multi-agent software & research organization framework built for **Claude Code**. It structures **51 specialized AI agents** across **10 functional departments**, governed by a central constitution (`CLAUDE.md`), persistent SQLite memory (`cas`), cross-model verification (`codex`), and swarm orchestration skills.
+An autonomous, multi-agent software & research organization framework built for **Claude Code**. It structures **51 specialized AI agents** across **10 functional departments** (plus **5 auxiliary RLM chunk-analysis specialists** for large codebases/documents), governed by a central constitution (`CLAUDE.md`), persistent SQLite memory (`cas`), optional cross-model verification (`codex`), and swarm orchestration skills.
 
 ---
 
@@ -32,7 +32,7 @@ An autonomous, multi-agent software & research organization framework built for 
 ### 3. Integrated Tools & Skills (`.mcp.json` & `.claude/`)
 * **`cas` (Context & Agent System — 13 MCP Tools + 7 Project Skills):** Provides persistent local SQLite memory (`.cas/`), hybrid semantic search, task leases, and supervisor/worker checklists across sessions.
 * **`codex` (optional external MCP):** Not configured in `.mcp.json` by default. If you have a local Codex MCP server, register it in your own `.mcp.json` for independent cross-model critique; otherwise agents fall back to built-in tools.
-* **`claude-team-orchestration` (`swarm:*` — 10 Plugin Skills):** Supplies multi-agent swarm patterns, Recursive Language Model (RLM) chunking for large codebases/documents, and inter-agent messaging.
+* **`claude-team-orchestration` (`*` — 10 Plugin Skills):** Supplies multi-agent swarm patterns, Recursive Language Model (RLM) chunking for large codebases/documents, and inter-agent messaging.
 
 ---
 
@@ -48,36 +48,38 @@ An autonomous, multi-agent software & research organization framework built for 
 1. **Create a new repository from this template:**
    Click **Use this template** on GitHub to create a clean private workspace for your company or project, then clone it locally:
    ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/<your-company-repo>.git
+   git clone https://github.com/<your-username>/<your-company-repo>.git
    cd <your-company-repo>
+   ```
 
-   
-1- Initialize local persistent memory (.cas/):
+2. **Initialize local persistent memory (`.cas/`):**
+   - **Windows (PowerShell via WSL2):**
+     ```powershell
+     wsl /home/hp/.local/bin/cas init
+     ```
+   - **Linux / macOS:**
+     ```bash
+     cas init
+     ```
+   *(Note: `.cas/` is git-ignored by default so local memory databases never pollute your repository.)*
 
-  Windows (PowerShell via WSL2):
-    
-    PowerShell
-    wsl /home/hp/.local/bin/cas init
-  Linux / macOS:
+3. **Launch Claude Code & verify connections:**
+   Start your session inside the repository root and verify that all MCP servers and skills are active:
+   ```text
+   /mcp
+   /skills
+   ```
+   Confirm `cas` shows a green checkmark (✓). `codex` is optional and appears only if you configured it locally. All skills (`*` and `cas-*`) should be loaded.
 
-    Bash
-    cas init
-    (Note: .cas/ is git-ignored by default so local memory databases never pollute your repository).
+---
 
-2- Launch Claude Code & Verify Connections:
-  Start your session inside the repository root and verify that all MCP servers and skills are active:
+## Repository Hygiene & Dual-Repo Workflow
 
-    Plaintext
-    /mcp
-    /skills
-  Confirm `cas` shows a green checkmark (✓). `codex` is optional and appears only if you configured it locally. All skills (swarm:* and cas-*) should be loaded.
-
-Repository Hygiene & Dual-Repo Workflow
-  Template vs. Workspace: Keep this template repository strictly for structural improvements (agent prompts, CLAUDE.md, skills, and tooling). Execute real client or internal projects inside a separate repository created from this template.
-
-  Pulling Template Updates into an Active Workspace:
-    git remote add template [https://github.com/AbdelkarimAiman/rozen.git](https://github.com/AbdelkarimAiman/rozen.git)
-    git fetch template
-    git merge template/master --allow-unrelated-histories
-
-Backing Up Local Memory: Periodically archive the local .cas/ directory to external cloud storage (e.g., Google Drive) rather than committing binary SQLite files to Git.
+- **Template vs. Workspace:** Keep this template repository strictly for structural improvements (agent prompts, `CLAUDE.md`, skills, and tooling). Execute real client or internal projects inside a separate repository created from this template.
+- **Pulling Template Updates into an Active Workspace:**
+  ```bash
+  git remote add template https://github.com/AbdelkarimAiman/rozen.git
+  git fetch template
+  git merge template/master --allow-unrelated-histories
+  ```
+- **Backing Up Local Memory:** Periodically archive the local `.cas/` directory to external cloud storage (e.g., Google Drive) rather than committing binary SQLite files to Git.

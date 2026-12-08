@@ -73,8 +73,6 @@ SWOT analysis:
 - Vulnerability points
 - Strategic implications
 
-Market positioning:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

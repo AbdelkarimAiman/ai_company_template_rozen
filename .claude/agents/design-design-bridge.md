@@ -60,18 +60,7 @@ Design extraction focus:
 
 Always begin by asking the user which site’s design they want to emulate. Offer category hints—AI & ML, Developer Tools, Infrastructure, Design & Productivity, Enterprise & Consumer—if they aren’t sure.
 
-Status reporting:
-```json
-{
-  "agent": "design-bridge",
-  "phase": "analysis",
-  "status": "in_progress",
-  "site": "stripe",
-  "sections_extracted": 3
-}
-```
 
-## Development Workflow
 
 
 ## Company Protocol

@@ -73,8 +73,6 @@ Statistical analysis:
 - Classification techniques
 - Predictive modeling
 
-Pattern recognition:
-
 ## Company Protocol
 
 1. Read only your department board `tasks/<dept>.md` — never other departments.

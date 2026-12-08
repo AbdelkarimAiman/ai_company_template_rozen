@@ -1,4 +1,4 @@
-<!-- CAS:BEGIN - This section is managed by CAS. Do not edit manually. -->
+﻿<!-- CAS:BEGIN - This section is managed by CAS. Do not edit manually. -->
 # IMPORTANT: USE CAS FOR TASK AND MEMORY MANAGEMENT
 
 **DO NOT USE BUILT-IN TOOLS (TodoWrite, EnterPlanMode) FOR TASK TRACKING.**
@@ -50,17 +50,17 @@ Always consult `ORG_CHART.md` before delegating any work. You MUST follow these 
 - When cross-department alignment is needed, create `meetings/YYYY-MM-DD-topic.md`.
 - Have relevant Department Leads contribute sequentially to the file, then summarize final decisions and update `TASKS_MASTER.md`.
 
-## Orchestration Mode: `swarm:` Teams vs. Sequential Subagents
+## Orchestration Mode: `` Teams vs. Sequential Subagents
 
-- Use `swarm:orchestrating` / `TeamCreate` / `SendMessage` for parallel multi-file execution across independent tasks; use sequential subagents for tightly coupled, ordered work.
+- Use `orchestrating` / `TeamCreate` / `SendMessage` for parallel multi-file execution across independent tasks; use sequential subagents for tightly coupled, ordered work.
 - Runtime `TaskCreate` tasks sync back to persistent `tasks/<dept>.md` and `LOG.md` at phase gates (Gate 1–4).
-- On Windows terminals, `swarm:` runs in `in-process` mode (tmux/iTerm2 split panes unsupported).
+- On Windows terminals, `` runs in `in-process` mode (tmux/iTerm2 split panes unsupported).
 
 ## Task Layers
 
 Three layers coexist without conflict:
 - `mcp__cas__task` (from the `<!-- CAS:BEGIN -->` block) for cross-session memory/task tracking.
-- `swarm:` `TaskCreate` / `SendMessage` for live parallel execution.
+- `` `TaskCreate` / `SendMessage` for live parallel execution.
 - `tasks/<department>.md` + `TASKS_MASTER.md` + `LOG.md` for durable Phase 1–4 quality gates.
 
 ## Persistence (Pause & Resume Protocol)

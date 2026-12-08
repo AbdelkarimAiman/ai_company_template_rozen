@@ -1,4 +1,4 @@
----
+﻿---
 name: jsonl-log-analyzer
 description: Analyze large JSONL log files using schema-aware partitioned analysis. Discovers field schema, generates tailored jq extraction recipes, and orchestrates parallel chunk analysts with synthesis. Use when processing JSONL logs exceeding context limits, performing log analytics, or investigating incident logs.
 user-invocable: true
@@ -25,13 +25,13 @@ flowchart TD
     D -->|chunk file by line count| E[Chunk 1]
     D --> F[Chunk 2]
     D --> G[Chunk N]
-    E --> H["swarm:rlm-json-analyzer<br/>(Haiku)"]
-    F --> I["swarm:rlm-json-analyzer<br/>(Haiku)"]
-    G --> J["swarm:rlm-json-analyzer<br/>(Haiku)"]
+    E --> H["rlm-json-analyzer<br/>(Haiku)"]
+    F --> I["rlm-json-analyzer<br/>(Haiku)"]
+    G --> J["rlm-json-analyzer<br/>(Haiku)"]
     H --> K[Phase 3: Synthesis]
     I --> K
     J --> K
-    K -->|"swarm:rlm-synthesizer<br/>(Sonnet)"| L[Final Report]
+    K -->|"rlm-synthesizer<br/>(Sonnet)"| L[Final Report]
 ```
 
 Three phases:
@@ -49,7 +49,7 @@ Three phases:
 | Incident investigation in structured logs | Yes |
 | Traffic/request analysis from JSONL event streams | Yes |
 | JSONL files with unknown or evolving schema | Yes |
-| Plain text logs (unstructured) | No — use basic RLM with `swarm:rlm-chunk-analyzer` |
+| Plain text logs (unstructured) | No — use basic RLM with `rlm-chunk-analyzer` |
 | Small JSONL file (<1500 lines) | No — Claude handles it directly |
 | JSON array (not line-delimited) | No — use [Content-Aware JSON RLM](../rlm-pattern/SKILL.md) |
 | CSV/TSV data files | No — use [Content-Aware CSV RLM](../rlm-pattern/SKILL.md) |
@@ -185,7 +185,7 @@ Tailored jq recipes:
 Instructions: Read your assigned chunk using the Read tool with offset={start_line} and limit={chunk_size}. Apply the jq recipes mentally to count and categorize entries. Report findings as structured JSON.
 ```
 
-**Analyst type:** `swarm:rlm-json-analyzer` (existing — no new agent needed)
+**Analyst type:** `rlm-json-analyzer` (existing — no new agent needed)
 
 Spawn analysts as teammates with `team_name` + `name`, staged in batches of ~15 for large workloads. Each analyst gets fresh context (1:1 analyst-per-partition model).
 
@@ -193,7 +193,7 @@ Spawn analysts as teammates with `team_name` + `name`, staged in batches of ~15 
 
 ## Phase 3: Synthesis
 
-Use `swarm:rlm-synthesizer` with:
+Use `rlm-synthesizer` with:
 - The original user query
 - Schema summary from Phase 1
 - Log-specific synthesis guidance:
@@ -286,7 +286,7 @@ This skill is a **specialization** of the RLM pattern, not a replacement:
 | jq recipes | User provides or none | Auto-generated from schema |
 | Field classification | None | Timestamp, level, error, ID, etc. |
 | Synthesis guidance | Generic | Log-specific (temporal, error clustering) |
-| Analyst type | `swarm:rlm-json-analyzer` | Same — `swarm:rlm-json-analyzer` |
+| Analyst type | `rlm-json-analyzer` | Same — `rlm-json-analyzer` |
 | Partitioning | Standard JSONL line-count | Same — standard JSONL line-count |
 
 Use standard JSON/JSONL RLM when:
