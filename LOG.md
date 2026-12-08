@@ -36,3 +36,8 @@
 - **Completed:** Downloaded `cas-x86_64-unknown-linux-gnu.tar.gz` (v1.0) from `codingagentsystem/cas` GitHub releases; installed binary to `~/.local/bin/cas` in WSL (Ubuntu, WSL2); verified `cas 1.0.0` via `wsl /home/hp/.local/bin/cas --version`; updated `.mcp.json` with `command: "wsl"`, `args: ["/home/hp/.local/bin/cas", "serve"]`.
 - **Next Step:** Git init, add, commit, and push to GitHub for backup.
 
+
+## Session 8 (Architectural Remediation)
+- **Status:** All audit fixes and re-audit gaps applied.
+- **Completed:** Refactored 51 agents to lean standard; governance, task boards, models/tools, hygiene, formatting, MCP/tool alignment, task-layer clarification, portability docs, scratchpad cleanup.
+- **Next Step:** Commit and push if desired.

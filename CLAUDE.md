@@ -38,7 +38,7 @@ Always consult `ORG_CHART.md` before delegating any work. You MUST follow these 
 - **Gate 2:** Staff agents must report all created/modified files. Move completed tasks to `NEEDS REVIEW` in `tasks/<department>.md`.
 
 ### Phase 3: Department Lead Review (Quality Gate)
-- Send the Staff agent's output back to their **Department Lead** (and `eng-qa-reviewer` for code tasks).
+- Send the Staff agent's output back to their **Department Lead** (and `qa-lead-qa-expert` for functional/test verification + `rebel-surgeon-reviewer` / `rebel-code-reviewer` / `rebel-lead-ponder-auditor` for adversarial red-team review on code tasks).
 - The Lead must return an explicit verdict: `APPROVED` or `REJECTED (with specific fixes)`.
 - For major decisions or deliverables, summon the relevant `rebel-` agents to challenge assumptions and expose flaws before the final `APPROVED`.
 - **Gate 3:** If `REJECTED`, loop back to Phase 2 with the Staff agent. Never mark a task as `DONE` without an explicit `APPROVED` verdict.
@@ -49,6 +49,19 @@ Always consult `ORG_CHART.md` before delegating any work. You MUST follow these 
 ## Meetings Protocol
 - When cross-department alignment is needed, create `meetings/YYYY-MM-DD-topic.md`.
 - Have relevant Department Leads contribute sequentially to the file, then summarize final decisions and update `TASKS_MASTER.md`.
+
+## Orchestration Mode: `swarm:` Teams vs. Sequential Subagents
+
+- Use `swarm:orchestrating` / `TeamCreate` / `SendMessage` for parallel multi-file execution across independent tasks; use sequential subagents for tightly coupled, ordered work.
+- Runtime `TaskCreate` tasks sync back to persistent `tasks/<dept>.md` and `LOG.md` at phase gates (Gate 1–4).
+- On Windows terminals, `swarm:` runs in `in-process` mode (tmux/iTerm2 split panes unsupported).
+
+## Task Layers
+
+Three layers coexist without conflict:
+- `mcp__cas__task` (from the `<!-- CAS:BEGIN -->` block) for cross-session memory/task tracking.
+- `swarm:` `TaskCreate` / `SendMessage` for live parallel execution.
+- `tasks/<department>.md` + `TASKS_MASTER.md` + `LOG.md` for durable Phase 1–4 quality gates.
 
 ## Persistence (Pause & Resume Protocol)
 - Always read `TASKS_MASTER.md` and `LOG.md` at the start of every session to resume seamlessly.

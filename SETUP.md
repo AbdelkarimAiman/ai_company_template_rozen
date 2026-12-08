@@ -17,9 +17,10 @@ cd <repo-name>
 ## Verify Agents & Orchestration
 
 - **Agents:** Run `/agents` in Claude Code to confirm all 51 agents load under their department prefixes (`plan-`, `res-`, `eng-`, `design-`, `mkt-`, `orch-`, `rebel-`, `elite-`, `sec-`, `qa-`).
-- **Team orchestration:** The `claude-team-orchestration` plugin lives in `.claude/plugins/`. Confirm the `swarm:` skills appear via `/help`:
+- **Team orchestration:** The `claude-team-orchestration` skill lives in `.claude/skills/claude-team-orchestration/`. Confirm the `swarm:` skills appear via `/help`:
   - `swarm:orchestrating`, `swarm:team-management`, `swarm:task-system`, `swarm:messaging`, `swarm:agent-types`, `swarm:orchestration-patterns`, `swarm:spawn-backends`, `swarm:error-handling`, `swarm:rlm-pattern`, `swarm:jsonl-log-analyzer`
 - **Agent Teams:** `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` is already set in `.claude/settings.json`.
+- **Windows note:** `swarm:` runs in `in-process` mode on Windows terminals (tmux/iTerm2 split panes unsupported). `cas` is active via WSL (`wsl /home/hp/.local/bin/cas serve`).
 
 ## Optional: Install `cas` (MCP Server)
 
@@ -30,7 +31,7 @@ cd <repo-name>
 
 ### Initialize in the project directory
 ```bash
-wsl bash -c 'cd /mnt/c/projects/RoZenX && /home/hp/.local/bin/cas init'
+wsl bash -c 'cd <repo-path> && /home/hp/.local/bin/cas init'
 ```
 This creates `.cas/config.toml` (with `[sync] enabled = true`).
 
@@ -47,13 +48,13 @@ This creates `.cas/config.toml` (with `[sync] enabled = true`).
 }
 ```
 
-### WSL hook command caveat
-Hooks in `.claude/settings.json` invoke `cas` via `wsl /home/hp/.local/bin/cas ...` because `cas` exists only in WSL. Bare `cas` commands will fail on Windows.
+### WSL environment caveat
+`cas` exists only in WSL. Bare `cas` commands will fail on Windows; invoke via `wsl /home/hp/.local/bin/cas ...`. Local overrides (e.g., the WSL path) belong in `.claude/settings.local.json`.
 
 ### Verify
 ```bash
-wsl test -f /mnt/c/projects/RoZenX/.cas/config.toml
-wsl bash -c 'cd /mnt/c/projects/RoZenX && timeout 5 /home/hp/.local/bin/cas serve'
+wsl test -f <repo-path>/.cas/config.toml
+wsl bash -c 'cd <repo-path> && timeout 5 /home/hp/.local/bin/cas serve'
 ```
 
 ## Governance

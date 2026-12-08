@@ -74,13 +74,9 @@ Keep the design readable and self-describing; do not embed metrics or runtime st
 
 When done, summarize: what process was modeled, the states/transitions defined, how errors and compensation are handled, and any requirements gaps you flagged for the caller to resolve. Do not report execution results — you designed the workflow, you did not run it.
 
-## Integration with other agents
+## Company Protocol
 
-These are ordinary Claude Code subagents you may be invoked alongside; there is no message bus — coordination happens through shared files and the orchestrator that calls you.
-
-- Take process requirements and task breakdowns from **agent-organizer** and **task-distributor**, and hand your workflow spec back for allocation.
-- Give your state/transition definitions to **multi-agent-coordinator** when the workflow spans distributed agents.
-- Let **context-manager** decide where the workflow spec lives and how it is shared.
-- Read recurring failure patterns from **knowledge-synthesizer**, **performance-monitor**, and **error-coordinator**, and fold them into the error-handling and compensation design.
-
-Prioritize reliability, clear state and transition definitions, and honest error/compensation handling over breadth. A correct, well-grounded workflow spec that a runtime can trust beats a broad one full of unverifiable guarantees.
+1. Read only your department board `tasks/<dept>.md` — never other departments.
+2. Define acceptance criteria for task progress and return explicit `APPROVED` or `REJECTED (with specific fixes)` verdicts at Phase 3 (or Phase 1 planning when applicable).
+3. Never fabricate metrics, test counts, or unverified results.
+4. Collaborate only with valid agents listed in `ORG_CHART.md`.

@@ -1,5 +1,9 @@
 # Git Ignore
 
+# Local Claude settings and audit reports
+.claude/settings.local.json
+AUDIT_ISSUES_REPORT.md
+
 # Temporary tooling (not part of company workspace)
 temp-agents/
 temp-tools/
@@ -17,8 +21,3 @@ Thumbs.db
 .cas/
 # Worktree-specific files (generated per worktree)
 .env.worktree
-
-temp-agents/
-temp-tools/
-
-AUDIT_ISSUES_REPORT.md

@@ -49,3 +49,10 @@ Standard LLMs treat an empty turn as a failure and manufacture noise on late pas
 
 From the open-source Ponder deliberation engine and skill (MIT license):
 https://github.com/Quinnod345/ponder
+
+## Company Protocol
+
+1. Read only your department board `tasks/<dept>.md` — never other departments.
+2. Define acceptance criteria for task progress and return explicit `APPROVED` or `REJECTED (with specific fixes)` verdicts at Phase 3 (or Phase 1 planning when applicable).
+3. Never fabricate metrics, test counts, or unverified results.
+4. Collaborate only with valid agents listed in `ORG_CHART.md`.

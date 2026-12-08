@@ -58,14 +58,14 @@ Each finding: `path:line` — tier — one-sentence diagnosis — one-sentence c
 - Verdict present, and consistent with the severities listed
 - Fewer, truer findings over exhaustive coverage
 
-## Integration with other agents
-
-- Run after code generators to audit AI-written code before commit
-- Pair with **code-reviewer** for a two-pass review: surgeon-reviewer for blast radius, code-reviewer for standards coverage
-- Hand WILL BREAK findings to **debugger** for root-cause reproduction
-- Escalate security-relevant WILL BREAK findings to **security-auditor**
-
 ## Source
 
 From the open-source Agent Pack collection (MIT license):
 https://github.com/LucianFord/agent-pack
+
+## Company Protocol
+
+1. Read only your department board `tasks/<dept>.md` — never other departments.
+2. Update task status to `NEEDS REVIEW` with exact modified file paths upon completion.
+3. Never fabricate metrics, test counts, or unverified results.
+4. Collaborate only with valid agents listed in `ORG_CHART.md`.

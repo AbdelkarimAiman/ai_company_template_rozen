@@ -31,7 +31,7 @@ An autonomous, multi-agent software & research organization framework built for 
 
 ### 3. Integrated Tools & Skills (`.mcp.json` & `.claude/`)
 * **`cas` (Context & Agent System — 13 MCP Tools + 7 Project Skills):** Provides persistent local SQLite memory (`.cas/`), hybrid semantic search, task leases, and supervisor/worker checklists across sessions.
-* **`codex` (OpenAI Codex CLI MCP — 2 MCP Tools):** Enables independent cross-model critique, second-opinion code audits, and rigorous verification before final sign-off.
+* **`codex` (optional external MCP):** Not configured in `.mcp.json` by default. If you have a local Codex MCP server, register it in your own `.mcp.json` for independent cross-model critique; otherwise agents fall back to built-in tools.
 * **`claude-team-orchestration` (`swarm:*` — 10 Plugin Skills):** Supplies multi-agent swarm patterns, Recursive Language Model (RLM) chunking for large codebases/documents, and inter-agent messaging.
 
 ---
@@ -70,7 +70,7 @@ An autonomous, multi-agent software & research organization framework built for 
     Plaintext
     /mcp
     /skills
-  Confirm cas (13 tools) and codex (2 tools) show a green checkmark (✓), and all 17 skills (swarm:* and cas-*) are loaded.
+  Confirm `cas` shows a green checkmark (✓). `codex` is optional and appears only if you configured it locally. All skills (swarm:* and cas-*) should be loaded.
 
 Repository Hygiene & Dual-Repo Workflow
   Template vs. Workspace: Keep this template repository strictly for structural improvements (agent prompts, CLAUDE.md, skills, and tooling). Execute real client or internal projects inside a separate repository created from this template.
